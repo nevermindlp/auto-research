@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: literature-research
+
+  datasource:
+    url: jdbc:h2:mem:literatureresearch;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ${DB_PASSWORD:}
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
+
+# 应用配置
+app:
+  arxiv:
+    base-url: https://export.arxiv.org/api/query
+    max-results-per-request: 100
+    request-delay-ms: 3000  # arXiv 建议每次请求间隔 3 秒
+  history:
+    max-records-per-user: 10
+  report:
+    max-papers: 100
+
+logging:
+  level:
+    com.literatureresearch: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
